@@ -1,0 +1,20 @@
+ZoneID,ZoneName,PopulationDensity,HousingCondition,InfrastructureAvailability,HistoricalSlumGrowth,GridX,GridY
+1,Downtown Core,5000,35,45,0.08,0,0
+2,North Industrial,4500,40,50,0.1,0,1
+3,East Market,6000,30,40,0.12,1,0
+4,South Residential,3500,65,75,0.04,1,1
+5,West Periphery,3000,50,60,0.06,0,2
+6,Central Park,2000,80,85,0.02,1,2
+7,Northeast Sprawl,4800,38,48,0.11,2,0
+8,Southeast Urban,5200,35,42,0.13,2,1
+9,Southwest Mixed,4000,55,65,0.07,2,2
+10,North Ring,3800,60,70,0.05,3,0
+11,East Ring,4200,45,55,0.09,3,1
+12,South Ring,3300,68,78,0.03,3,2
+13,West Ring,3600,62,72,0.05,2,3
+14,Central Hub,5500,32,38,0.15,1,3
+15,Outer Suburbs,2500,70,80,0.01,0,3
+16,Southeast Slums,18000,0,5,0.6,3,3
+17,Upper North Decay,19000,0,4,0.65,4,0
+18,Northeast Slums,17500,1,6,0.62,4,1
+19,,344,23,23,23,2,3

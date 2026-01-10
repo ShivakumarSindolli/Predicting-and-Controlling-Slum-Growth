@@ -1,0 +1,202 @@
+Other Analysis:
+Number of Lines of Code Written: ~1922 lines of code
+
+Number of Functions: 
+A. Risk Calculation Functions
+1.	calculateSlumRiskScore()
+→ Calculates Slum Risk Score using weighted formula: SRS = 0.3*(density/1000) + 0.3*(100-housing) + 0.2*(100-infra) + 0.2*growth.
+2.	calculateAllSlumRiskScores()
+→ Computes risk scores for all zones and displays formatted table with statistics.
+
+B. Sorting & Ranking Functions
+3.	merge()
+→ Merges two sorted subarrays (merge step of merge sort algorithm).
+4.	mergeSort()
+→ Sorts zones by risk score using divide-and-conquer merge sort (O(n log n)).
+5.	rankZonesByRisk()
+→ Ranks zones by risk score in descending order using merge sort.
+6.	partition()
+→ Partitions array around pivot for quick sort algorithm.
+7.	quickSort()
+→ Recursively sorts zones by risk using quick sort algorithm.
+
+C. Heap-Based Selection Functions
+8.	selectTopKZones()
+→ Selects top K highest-risk zones using max heap (priority queue).
+
+D. Graph Construction & Traversal Functions
+9.	buildAdjacencyList()
+→ Creates spatial connectivity graph using Manhattan distance (4-connectivity) adjacency.
+10.	bfsHotspotDetection()
+→ Detects connected high-risk zones using Breadth-First Search (BFS).
+11.	detectHotspots()
+→ Identifies all hotspot clusters of high-risk zones using BFS traversal.
+12.	dfsExplore()
+→ Recursively explores connected high-risk zones using Depth-First Search (DFS).
+13.	findConnectedComponents()
+→ Finds all connected high-risk regions using DFS traversal.
+14.	iterativeDFS()
+→ Non-recursive DFS implementation using stack for component finding.
+
+E. Greedy & Optimization Functions
+15.	findParent()
+→ Union-Find helper function for Kruskal's algorithm (path compression).
+16.	unionSets()
+→ Union-Find helper function for Kruskal's algorithm (union by rank).
+17.	greedyInterventionStrategy()
+→ Selects zones with highest risk-to-cost ratio within budget using Kruskal's algorithm approach.
+18.	optimizeResourceAllocation()
+→ Distributes intervention budget across zones based on risk score and network connectivity.
+19.	findMinRiskPath()
+→ Finds path with minimum cumulative risk between two zones using BFS.
+
+F. Prediction & Analysis Functions
+20.	predictTrendBasedGrowth()
+→ Predicts future slum expansion using linear trend analysis (5% annual growth assumption).
+21.	displayStatistics()
+→ Computes and displays statistical summary (average, max, min, distribution).
+22.	calculateClusteringCoefficient()
+→ Computes network connectivity metric measuring how connected neighbors are.
+23.	displayNetworkCentrality()
+→ Analyzes zone importance using degree centrality and displays sorted results.
+
+G. Search Functions
+24.	binarySearchByRisk()
+→ Finds zones within specified risk range (linear scan on sorted data).
+25.	linearSearchByName()
+→ Searches for zones matching name pattern using linear search.
+
+H. Display & Output Functions
+26.	displayZoneDetails()
+→ Displays comprehensive zone information in formatted output.
+27.	displayAllZones()
+→ Displays all zones with their slum risk scores in table format.
+28.	displayMenu()
+→ Displays interactive main menu with operation options.
+29.	generateInterventionReport()
+→ Generates comprehensive analysis and intervention report.
+
+I. Data Management Functions
+30.	generateMockData()
+→ Creates fallback zone data if CSV file not found (18 default zones).
+31.	loadZonesFromCSV()
+→ Loads zones from CSV file (zones_data.csv).
+32.	saveZonesToCSV()
+→ Saves zones to CSV file with proper formatting.
+33.	addNewZone()
+→ Adds a new zone to the system with user input validation.
+34.	updateZoneData()
+→ Updates existing zone data with partial update support.
+
+J. Authentication & User Interface Functions
+35.	getPassword()
+→ Gets password input with masking (Windows-compatible).
+36.	loginSystem()
+→ Handles user authentication (Admin/User/Exit).
+37.	adminDashboard()
+→ Admin main dashboard with zone management and analysis options.
+38.	userDashboard()
+→ User dashboard with read-only analysis capabilities.
+39.	dataManagementMenu()
+→ Admin menu for zone data management (Add/Update/View).
+40.	analysisPlanningMenu()
+→ Admin menu for urban risk analysis and planning operations.
+
+K. Main Control Functions
+41.	main()
+→ Program execution entry point - initializes system and handles login loop.
+
+Design Techniques and Principles used: 
+1. Modular Programming
+•	Code is divided into logical sections:
+o	Risk Calculation & Scoring
+o	Sorting & Ranking Algorithms
+o	Graph Traversal (BFS/DFS)
+o	Greedy Optimization
+o	Data Management (CSV I/O)
+o	User Interface & Authentication
+•	Each module has clear responsibility
+✔ Improves code readability and maintainability
+✔ Easier debugging and testing
+✔ Enables code reusability
+
+2. Object-Oriented Design Principles
+•	Custom data structures abstracted as:
+o	Zone (represents city zone with all attributes)
+o	Hotspot (represents cluster of connected high-risk zones)
+o	InterventionEdge (represents zone intervention with cost-benefit)
+o	CompareZoneRisk (comparator for priority queue)
+•	Encapsulation of related data and operations
+✔ Models real urban planning domain accurately
+✔ Simplifies complex operations
+✔ Better data organization
+
+3. Graph-Based Data Representation
+•	Spatial connectivity stored as Adjacency List
+•	Zones mapped using Manhattan distance (4-connectivity)
+•	Zone lookup using map data structure for O(log n) access
+✔ Efficient memory usage
+✔ Fast graph traversal operations
+✔ Enables spatial analysis algorithms
+
+4. Algorithmic Diversity & Optimization
+•	Multiple sorting algorithms: Merge Sort, Quick Sort, Selection Sort
+•	Graph algorithms: BFS, DFS (recursive and iterative)
+•	Heap-based selection: Priority Queue for top-K selection
+•	Union-Find data structure: For greedy optimization
+✔ Optimal time complexity for different operations
+✔ Algorithmic best practices demonstrated
+✔ Scales well with increasing data size
+
+5. Defensive Programming
+•	Input validation for:
+o	Zone data (coordinates, scores, thresholds)
+o	User authentication
+o	Budget constraints
+o	Risk thresholds
+•	Error handling for CSV file operations
+•	Empty data checks before operations
+✔ Robust system with fewer runtime errors
+✔ Better user experience
+✔ Prevents invalid data corruption
+
+6. Data Persistence Design
+•	CSV file integration for data storage
+•	Automatic fallback to mock data if CSV unavailable
+•	Real-time data saving on updates
+✔ Data persistence across sessions
+✔ Easy data import/export
+✔ Flexible data management
+
+7. User Access Control Design
+•	Role-based access control (Admin/User)
+•	Separate dashboards for different user types
+•	Password masking for security
+✔ Secure system with access restrictions
+✔ Better user experience for different roles
+✔ Professional system design
+
+8. Formatted Output Design
+•	Table-based output with proper alignment
+•	Structured display of zone information
+•	Comprehensive statistical summaries
+✔ Professional presentation
+✔ Easy-to-read results
+✔ Better data visualization
+
+Other Algorithms Explained;
+1) Slum Risk Score Calculation Algorithm
+Weighted formula: SRS = 0.3*(density/1000) + 0.3*(100-housing) + 0.2*(100-infra) + 0.2*growth
+•	Combines population density, housing condition, infrastructure, and historical growth
+•	Score clamped to [0.0, 100.0] range
+
+
+2) Resource Allocation Optimization
+Allocates budget based on: Score = risk_score × (1 + 0.1 × connections)
+Time Complexity: O(n²) for selection sort
+
+
+3) Trend-Based Growth Prediction
+Linear model: predicted_risk = current_risk × 1.05 (5% annual growth)
+Time Complexity: O(n)
+
